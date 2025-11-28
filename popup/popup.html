@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms Buddy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span>Terms Buddy</span>
+      </div>
+      <button class="settings-btn" id="settingsBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main class="main">
+      <div id="initialState" class="state-view">
+        <div class="hero-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <h2>Privacy Guard</h2>
+        <p>No policy detected. Scan anyway?</p>
+        <button id="analyzeBtn" class="primary-btn">Force Scan</button>
+      </div>
+
+      <div id="promptState" class="state-view hidden">
+        <div class="hero-icon pulse-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2dd4bf" stroke-width="1.5">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+        </div>
+        <h2>Policy Detected</h2>
+        <p>Do you want to summarize this page?</p>
+        <button id="confirmScanBtn" class="primary-btn">Summarize Now</button>
+      </div>
+
+      <div id="loadingState" class="state-view hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">Analyzing legal text...</p>
+      </div>
+
+      <div id="resultsState" class="state-view hidden">
+        <div class="doc-header">
+          <span id="docType" class="badge">Privacy Policy</span>
+          <span id="docMeta" class="meta">...</span>
+        </div>
+
+        <div class="score-card">
+          <div class="score-ring-container">
+            <svg viewBox="0 0 36 36" class="score-ring">
+              <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path id="scoreFill" class="ring-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <span id="scoreValue">?</span>
+          </div>
+          <div class="score-text">
+            <h3>Privacy Grade</h3>
+            <p id="scoreDesc">Calculating...</p>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-target="summaryPane">Summary</button>
+          <button class="tab" data-target="concernsPane">Risks</button>
+          <button class="tab" data-target="rightsPane">Rights</button>
+        </div>
+
+        <div class="panes">
+          <div id="summaryPane" class="pane active">
+            <div id="summaryList" class="list-container"></div>
+          </div>
+          <div id="concernsPane" class="pane">
+            <div id="concernsList" class="list-container"></div>
+          </div>
+          <div id="rightsPane" class="pane">
+            <div id="rightsList" class="list-container"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="errorState" class="state-view hidden">
+        <div class="error-icon">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#f87171" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3>Analysis Failed</h3>
+        <p id="errorMessage">Please visit a valid Terms or Privacy page.</p>
+        <button id="retryBtn" class="secondary-btn">Try Again</button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Local AI • Private & Secure</p>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
